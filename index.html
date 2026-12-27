@@ -47,16 +47,24 @@ main {
 
 .egg-frame {
   position: relative;
-  width: min(78vw, 340px);
-  aspect-ratio: 0.76;
+  width: min(82vw, 380px);
+  aspect-ratio: 0.92;
   margin: 15px auto 25px;
-  padding: 12px;
+  padding: 10px;
+
   background: linear-gradient(
-    135deg, #eee2c7, #a99a7c, #f4e8d0
+    135deg,
+    #eee2c7,
+    #a99a7c,
+    #f4e8d0
   );
+
   border-radius: 50% 50% 47% 47% / 58% 58% 42% 42%;
-  box-shadow: 0 12px 35px #0008,
-              inset 0 0 12px #fff8;
+
+  box-shadow:
+    0 12px 35px #0008,
+    inset 0 0 12px #fff8;
+
   overflow: hidden;
 }
 
@@ -64,18 +72,23 @@ main {
   width: 100%;
   height: 100%;
   overflow: hidden;
+
   border-radius: 50% 50% 47% 47% / 58% 58% 42% 42%;
-  background: #382d21;
+
+  background: #080808;
   border: 3px solid #f1dfbb;
 }
 
 .egg-window img {
   width: 100%;
   height: 100%;
+
   object-fit: cover;
   object-position: center;
+
   transform: scale(1);
   transition: transform 0.3s ease;
+
   cursor: zoom-in;
 }
 
@@ -120,11 +133,16 @@ button:disabled {
   margin-top: 28px;
 }
 
+.notice a {
+  color: #d8c49c;
+}
+
 footer {
   padding: 20px;
   color: #aaa69c;
   font-size: 12px;
 }
+
 </style>
 </head>
 
@@ -132,6 +150,7 @@ footer {
 
 <header>
   <h1>Little Chick Lab</h1>
+
   <div class="subtitle">
     Explore the 21 Days of Chick Development
   </div>
@@ -140,43 +159,63 @@ footer {
 <main>
 
   <div class="day-title" id="dayTitle">
-    Day 7 — Embryo Development
+    Day 3 — Early Embryo Development
   </div>
 
   <div class="egg-frame">
     <div class="egg-window">
+
       <img
         id="embryoPhoto"
-        src="https://ag.purdue.edu/department/ansc/poultry/_media/ca_embryoday7.jpeg"
-        alt="Chicken embryo development, Day 7"
+        src="https://quo.eldiario.es/wp-content/uploads/2019/10/huevo_o_gallina-1.jpg"
+        alt="Early chicken embryo and blood vessels inside an egg"
       >
+
     </div>
   </div>
 
   <div class="description">
+
     <h2>Observe the Embryo</h2>
-    <p>
-      Look closely at the developing embryo.
-      Observe the eye, body shape and blood vessels.
+
+    <p id="descriptionText">
+      At this early stage, the embryo is beginning
+      to develop. Observe the blood vessels and
+      the early formation of the body.
     </p>
+
   </div>
 
   <div class="controls">
+
     <button id="zoomOut">− Zoom out</button>
+
     <button id="zoomIn">+ Zoom in</button>
+
     <button id="reset">Reset</button>
+
   </div>
 
   <div class="notice">
-    Day 7 demonstration. The photograph is from
-    Purdue University's Chicken Embryos educational page.
-    Image reuse permission must be confirmed before
-    public distribution.
+
+    Day 3 demonstration photograph.
+
     <br>
-    <a href="https://ag.purdue.edu/department/ansc/poultry/chicken-embryos.html"
-       target="_blank" style="color:#d8c49c;">
-       Purdue University — Chicken Embryos
+
+    Image source:
+    <a
+      href="https://quo.eldiario.es/naturaleza/g3495/huevo-o-gallina2"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      QUO — Egg or Chicken?
     </a>
+
+    <br>
+
+    Image reuse permission must be confirmed
+    before public distribution.
+
   </div>
 
 </main>
@@ -186,6 +225,7 @@ footer {
 </footer>
 
 <script>
+
 const photo = document.getElementById("embryoPhoto");
 
 let zoom = 1;
