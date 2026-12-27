@@ -7,9 +7,7 @@
 <title>Little Chick Lab</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -19,9 +17,7 @@ body {
   text-align: center;
 }
 
-header {
-  padding: 30px 15px 12px;
-}
+header { padding: 30px 15px 12px; }
 
 h1 {
   font-size: 32px;
@@ -35,7 +31,7 @@ h1 {
 }
 
 main {
-  max-width: 650px;
+  max-width: 700px;
   margin: auto;
   padding: 15px 20px 40px;
 }
@@ -51,20 +47,9 @@ main {
   aspect-ratio: 0.92;
   margin: 15px auto 25px;
   padding: 10px;
-
-  background: linear-gradient(
-    135deg,
-    #eee2c7,
-    #a99a7c,
-    #f4e8d0
-  );
-
+  background: linear-gradient(135deg,#eee2c7,#a99a7c,#f4e8d0);
   border-radius: 50% 50% 47% 47% / 58% 58% 42% 42%;
-
-  box-shadow:
-    0 12px 35px #0008,
-    inset 0 0 12px #fff8;
-
+  box-shadow: 0 12px 35px #0008, inset 0 0 12px #fff8;
   overflow: hidden;
 }
 
@@ -72,9 +57,7 @@ main {
   width: 100%;
   height: 100%;
   overflow: hidden;
-
   border-radius: 50% 50% 47% 47% / 58% 58% 42% 42%;
-
   background: #080808;
   border: 3px solid #f1dfbb;
 }
@@ -82,14 +65,10 @@ main {
 .egg-window img {
   width: 100%;
   height: 100%;
-
   object-fit: cover;
   object-position: center;
-
   transform: scale(1);
   transition: transform 0.3s ease;
-
-  cursor: zoom-in;
 }
 
 .description {
@@ -97,6 +76,40 @@ main {
   margin: 15px auto;
   line-height: 1.7;
   color: #dedbd3;
+}
+
+.timeline-title {
+  margin: 35px 0 15px;
+  font-size: 18px;
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 9px;
+  max-width: 490px;
+  margin: auto;
+}
+
+.day-button {
+  padding: 12px 4px;
+  border: 1px solid #786e5b;
+  border-radius: 8px;
+  background: #343a40;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.day-button:hover {
+  background: #555047;
+}
+
+.day-button.active {
+  background: #b39a6c;
+  color: #171b20;
+  border-color: #e7d3a8;
+  font-weight: bold;
 }
 
 .controls {
@@ -107,7 +120,7 @@ main {
   margin: 22px 0;
 }
 
-button {
+.controls button {
   border: 1px solid #c8b58d;
   background: #343a40;
   color: white;
@@ -117,15 +130,6 @@ button {
   cursor: pointer;
 }
 
-button:hover {
-  background: #555047;
-}
-
-button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
 .notice {
   color: #aaa69c;
   font-size: 12px;
@@ -133,9 +137,7 @@ button:disabled {
   margin-top: 28px;
 }
 
-.notice a {
-  color: #d8c49c;
-}
+.notice a { color: #d8c49c; }
 
 footer {
   padding: 20px;
@@ -143,6 +145,10 @@ footer {
   font-size: 12px;
 }
 
+@media (max-width: 400px) {
+  .timeline { gap: 5px; }
+  .day-button { padding: 10px 2px; font-size: 12px; }
+}
 </style>
 </head>
 
@@ -150,7 +156,6 @@ footer {
 
 <header>
   <h1>Little Chick Lab</h1>
-
   <div class="subtitle">
     Explore the 21 Days of Chick Development
   </div>
@@ -164,58 +169,43 @@ footer {
 
   <div class="egg-frame">
     <div class="egg-window">
-
       <img
         id="embryoPhoto"
         src="https://quo.eldiario.es/wp-content/uploads/2019/10/huevo_o_gallina-1.jpg"
-        alt="Early chicken embryo and blood vessels inside an egg"
+        alt="Chicken embryo development"
       >
-
     </div>
   </div>
 
   <div class="description">
-
-    <h2>Observe the Embryo</h2>
-
+    <h2 id="stageTitle">Observe the Embryo</h2>
     <p id="descriptionText">
-      At this early stage, the embryo is beginning
-      to develop. Observe the blood vessels and
-      the early formation of the body.
+      Observe the early embryo and its developing
+      blood vessels.
     </p>
-
   </div>
 
   <div class="controls">
-
     <button id="zoomOut">− Zoom out</button>
-
     <button id="zoomIn">+ Zoom in</button>
-
     <button id="reset">Reset</button>
-
   </div>
 
+  <h3 class="timeline-title">
+    Select an Incubation Day
+  </h3>
+
+  <div class="timeline" id="timeline"></div>
+
   <div class="notice">
-
-    Day 3 demonstration photograph.
-
+    Day 3 photograph: QUO educational reference.
     <br>
-
-    Image source:
-    <a
-      href="https://quo.eldiario.es/naturaleza/g3495/huevo-o-gallina2"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      QUO — Egg or Chicken?
+    Other days are awaiting verified photographs.
+    <br>
+    <a href="https://quo.eldiario.es/naturaleza/g3495/huevo-o-gallina2"
+       target="_blank" rel="noopener noreferrer">
+       QUO — Egg or Chicken?
     </a>
-
-    <br>
-
-    Image reuse permission must be confirmed
-    before public distribution.
-
   </div>
 
 </main>
@@ -227,8 +217,72 @@ footer {
 <script>
 
 const photo = document.getElementById("embryoPhoto");
+const dayTitle = document.getElementById("dayTitle");
+const stageTitle = document.getElementById("stageTitle");
+const descriptionText = document.getElementById("descriptionText");
+const timeline = document.getElementById("timeline");
 
 let zoom = 1;
+let currentDay = 3;
+
+const dayDescriptions = {
+  1: "The first stages of cell division begin after fertilization.",
+  2: "Early development continues as cells organize.",
+  3: "The early embryo and developing blood vessels can be observed.",
+  4: "The embryo continues to develop and its heart becomes more defined.",
+  5: "The eyes and major body structures continue developing.",
+  6: "The beak and limbs begin to become more distinct.",
+  7: "The embryo has a recognizable body shape and developing organs.",
+  8: "Feather development begins.",
+  9: "The embryo continues growing and developing.",
+  10: "The beak and skeleton continue developing.",
+  11: "Feather growth and body development continue.",
+  12: "The embryo becomes increasingly recognizable as a chick.",
+  13: "Scales and claws continue developing.",
+  14: "The embryo grows larger and feathers become more visible.",
+  15: "The embryo continues using nutrients from the egg.",
+  16: "Feather development and organ maturation continue.",
+  17: "The chick moves into a position for hatching.",
+  18: "The embryo prepares for the final stage of incubation.",
+  19: "The chick begins using the air cell for breathing.",
+  20: "The chick prepares to break through the shell.",
+  21: "The chick hatches from the egg."
+};
+
+function selectDay(day) {
+  currentDay = day;
+  zoom = 1;
+  photo.style.transform = "scale(1)";
+
+  dayTitle.textContent = "Day " + day +
+    (day === 21 ? " — Hatching" : " — Chick Development");
+
+  stageTitle.textContent =
+    day === 21 ? "Hatching Day" : "Observe the Embryo";
+
+  descriptionText.textContent = dayDescriptions[day];
+
+  document.querySelectorAll(".day-button").forEach(button => {
+    button.classList.toggle(
+      "active",
+      Number(button.dataset.day) === day
+    );
+  });
+
+  photo.alt = "Chicken embryo development, Day " + day;
+}
+
+for (let day = 1; day <= 21; day++) {
+  const button = document.createElement("button");
+
+  button.className = "day-button";
+  button.textContent = day;
+  button.dataset.day = day;
+
+  button.addEventListener("click", () => selectDay(day));
+
+  timeline.appendChild(button);
+}
 
 document.getElementById("zoomIn").onclick = function() {
   zoom = Math.min(zoom + 0.2, 2.5);
@@ -244,6 +298,8 @@ document.getElementById("reset").onclick = function() {
   zoom = 1;
   photo.style.transform = "scale(1)";
 };
+
+selectDay(3);
 
 </script>
 
