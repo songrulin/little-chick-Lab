@@ -65,7 +65,7 @@ main {
 .egg-window img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   transform: scale(1);
   transition: transform 0.3s ease;
@@ -197,7 +197,7 @@ footer {
 
   <div class="timeline" id="timeline"></div>
 
-  <div class="notice">
+  <div class="notice" id="photoCredit"></div>
     Day 3 photograph: QUO educational reference.
     <br>
     Other days are awaiting verified photographs.
@@ -214,53 +214,97 @@ footer {
   Little Chick Lab | Learning Through Observation
 </footer>
 
-<script>
 
 const photo = document.getElementById("embryoPhoto");
 const dayTitle = document.getElementById("dayTitle");
 const stageTitle = document.getElementById("stageTitle");
 const descriptionText = document.getElementById("descriptionText");
 const timeline = document.getElementById("timeline");
+const photoCredit = document.getElementById("photoCredit");
 
 let zoom = 1;
-let currentDay = 3;
+
+const purdueBase =
+"https://ag.purdue.edu/department/ansc/poultry/_media/ca_embryoday";
+
+const quoDay3 =
+"https://quo.eldiario.es/imagenes_quo/es.h-cdn.co/quoes/images/ciencia/naturaleza/pragmata_natura157_huevo_o_gallina/huevo_o_gallina__1/huevo_gallina_1/42515-1-esl-ES/huevo_gallina_1.jpg?resize=480%3A%2A";
+
+const quoDay20 =
+"https://quo.eldiario.es/imagenes_quo/es.h-cdn.co/quoes/images/ciencia/naturaleza/pragmata_natura157_huevo_o_gallina/huevo_o_gallina__1/huevo_gallina_4/42519-1-esl-ES/huevo_gallina_4.jpg?resize=480%3A%2A";
 
 const dayDescriptions = {
-  1: "The first stages of cell division begin after fertilization.",
-  2: "Early development continues as cells organize.",
-  3: "The early embryo and developing blood vessels can be observed.",
-  4: "The embryo continues to develop and its heart becomes more defined.",
-  5: "The eyes and major body structures continue developing.",
-  6: "The beak and limbs begin to become more distinct.",
-  7: "The embryo has a recognizable body shape and developing organs.",
-  8: "Feather development begins.",
-  9: "The embryo continues growing and developing.",
-  10: "The beak and skeleton continue developing.",
-  11: "Feather growth and body development continue.",
-  12: "The embryo becomes increasingly recognizable as a chick.",
-  13: "Scales and claws continue developing.",
-  14: "The embryo grows larger and feathers become more visible.",
-  15: "The embryo continues using nutrients from the egg.",
-  16: "Feather development and organ maturation continue.",
-  17: "The chick moves into a position for hatching.",
-  18: "The embryo prepares for the final stage of incubation.",
-  19: "The chick begins using the air cell for breathing.",
-  20: "The chick prepares to break through the shell.",
-  21: "The chick hatches from the egg."
+1: "The first stage of embryo development begins.",
+2: "Early blood islands begin to appear.",
+3: "Blood vessels are developing and early body structures begin to form.",
+4: "The brain becomes more distinguishable from the body.",
+5: "The brain continues to develop rapidly.",
+6: "Wing development accelerates.",
+7: "The eyes become prominent and the beak develops.",
+8: "Feather tracts begin to appear.",
+9: "Early feather formation continues.",
+10: "Down feathers begin to appear.",
+11: "The eyelids cover the eyes.",
+12: "Bones begin to calcify and feathers continue developing.",
+13: "Scales appear on the legs.",
+14: "The embryo develops a more chick-like appearance.",
+15: "The embryo grows and moves toward its hatching position.",
+16: "The embryo continues growing inside the egg.",
+17: "The embryo prepares for hatching.",
+18: "The chick approaches its final hatching position.",
+19: "The chick moves into position near the air cell.",
+20: "The chick begins pipping through the shell.",
+21: "The chick hatches and begins drying."
 };
 
+function getPhoto(day) {
+  if (day === 3) {
+    return {
+      url: quoDay3,
+      source: "QUO — Day 3"
+    };
+  }
+
+  if (day === 20) {
+    return {
+      url: quoDay20,
+      source: "QUO — Day 20"
+    };
+  }
+
+  return {
+    url: purdueBase + day + ".jpeg",
+    source: "Purdue University — Day " + day
+  };
+}
+
 function selectDay(day) {
-  currentDay = day;
   zoom = 1;
   photo.style.transform = "scale(1)";
 
-  dayTitle.textContent = "Day " + day +
-    (day === 21 ? " — Hatching" : " — Chick Development");
+  dayTitle.textContent =
+    "Day " + day + " — Chick Development";
 
   stageTitle.textContent =
-    day === 21 ? "Hatching Day" : "Observe the Embryo";
+    day === 21 ? "Newly Hatched Chick" : "Observe the Embryo";
 
   descriptionText.textContent = dayDescriptions[day];
+
+  const image = getPhoto(day);
+
+  photo.alt = "Chicken development, Day " + day;
+  photo.onerror = function() {
+    photoCredit.textContent =
+      "Image unavailable. Please check the original source.";
+  };
+
+  photo.onload = function() {
+    photoCredit.innerHTML =
+      "Photograph: " + image.source +
+      "<br>Original photograph. Source and reuse permission must be verified before publication.";
+  };
+
+  photo.src = image.url;
 
   document.querySelectorAll(".day-button").forEach(button => {
     button.classList.toggle(
@@ -268,15 +312,13 @@ function selectDay(day) {
       Number(button.dataset.day) === day
     );
   });
-
-  photo.alt = "Chicken embryo development, Day " + day;
 }
 
 for (let day = 1; day <= 21; day++) {
   const button = document.createElement("button");
 
   button.className = "day-button";
-  button.textContent = day;
+  button.textContent = "Day " + day;
   button.dataset.day = day;
 
   button.addEventListener("click", () => selectDay(day));
@@ -301,7 +343,6 @@ document.getElementById("reset").onclick = function() {
 
 selectDay(3);
 
-</script>
 
 </body>
 </html>
